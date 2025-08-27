@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Download EPORNER APK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #111827;
+      font-family: 'Rubik', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1f2937;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .card img {
+      width: 80px;
+      border-radius: 20%;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin: 0;
+      color: #60a5fa;
+    }
+
+    .info {
+      font-size: 14px;
+      margin: 15px 0;
+      color: #d1d5db;
+    }
+
+    .btn {
+      background: #3b82f6;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+    }
+
+    #qrcode {
+      margin-top: 25px;
+    }
+
+    .file-name {
+      word-break: break-word;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .md5 {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="anjay.png" alt="App Logo">
+    <h2>Eporner Bokep - APK</h2>
+    <div class="info">
+      Versi: <b>1.0.0</b><br>
+      Ukuran: <b>22,21MB</b><br>
+      Nama File: <span class="file-name">eporner.apk</span><br>
+      <span class="md5">MD5: c157a79031e1c40f85931829bc5fc552</span>
+    </div>
+
+    <a href="eporner.apk" class="btn">Download Sekarang</a>
+
+    <div id="qrcode"></div>
+  </div>
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // QR Code generate
+    new QRCode(document.getElementById("qrcode"), {
+      text: window.location.origin + "/eporner.apk",
+      width: 128,
+      height: 128,
+      colorDark : "#ffffff",
+      colorLight : "#1f2937",
+      correctLevel : QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>

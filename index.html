@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify to Continue</title>
+    <style>
+        body {
+            background-color: #f5f6f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+        h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .fake-recaptcha {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            background: #f9f9f9;
+            cursor: pointer;
+        }
+        .fake-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 2px;
+            margin-right: 10px;
+            background-color: white;
+            position: relative;
+        }
+        /* Centang */
+        .fake-checkbox.checked {
+            background-color: #4285f4;
+            border-color: #4285f4;
+        }
+        .fake-checkbox.checked::after {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 12px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        /* Spinner */
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #4285f4;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .recaptcha-text {
+            flex-grow: 1;
+            font-size: 14px;
+            color: #444;
+            text-align: left;
+        }
+        .recaptcha-logo {
+            width: 30px;
+            height: 30px;
+            background: url('https://www.gstatic.com/recaptcha/api2/logo_48.png') no-repeat center/contain;
+        }
+        button {
+            width: 100%;
+            background-color: #4a90e2;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        button.enabled {
+            cursor: pointer;
+            opacity: 1;
+        }
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #777;
+        }
+        .footer a {
+            color: #777;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Verify to Continue</h2>
+        
+        <div class="fake-recaptcha" onclick="startVerification()">
+            <div id="checkbox" class="fake-checkbox"></div>
+            <div class="recaptcha-text">I'm not a robot</div>
+            <div class="recaptcha-logo"></div>
+        </div>
+        
+        <button id="continueBtn" disabled>Continue</button>
+        
+        <div class="footer">
+            <a href="#">Privacy</a> • <a href="#">Terms</a>
+        </div>
+    </div>
+
+    <script>
+        function startVerification() {
+            const checkbox = document.getElementById("checkbox");
+            const button = document.getElementById("continueBtn");
+
+            // Jika sudah dicentang, jangan proses lagi
+            if (checkbox.classList.contains("checked") || checkbox.querySelector(".spinner")) return;
+
+            // Tampilkan spinner
+            const spinner = document.createElement("div");
+            spinner.classList.add("spinner");
+            checkbox.appendChild(spinner);
+
+            // Simulasi proses 2 detik sebelum centang
+            setTimeout(() => {
+                spinner.remove();
+                checkbox.classList.add("checked");
+                button.disabled = false;
+                button.classList.add("enabled");
+            }, 2000);
+        }
+
+        document.getElementById("continueBtn").addEventListener("click", function(){
+            if (!this.disabled) {
+                window.location.href = "download.html"; // Ganti URL tujuan
+            }
+        });
+    </script>
+</body>
+</html>
